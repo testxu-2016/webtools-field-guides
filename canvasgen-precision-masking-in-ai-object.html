@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Notes: Precision Masking in AI Object Removal: Brush Sizing &amp; Edge Blending | WebTools Field Guides</title>
+<meta name="description" content="Removing stray background objects, power lines, or table clutter from product photos and hero banners is one of the highest-ROI applications of modern.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://webtools-field-guides.vercel.app/canvasgen-precision-masking-in-ai-object">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Field Notes: Precision Masking in AI Object Removal: Brush Sizing &amp; Edge Blending">
+<meta property="og:description" content="Removing stray background objects, power lines, or table clutter from product photos and hero banners is one of the highest-ROI applications of modern.">
+<meta property="og:url" content="https://webtools-field-guides.vercel.app/canvasgen-precision-masking-in-ai-object">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Field Notes: Precision Masking in AI Object Removal: Brush Sizing & Edge Blending", "description": "Removing stray background objects, power lines, or table clutter from product photos and hero banners is one of the highest-ROI applications of modern.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "WebTools Field Guides Editorial"}, "publisher": {"@type": "Organization", "name": "WebTools Field Guides"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://webtools-field-guides.vercel.app/canvasgen-precision-masking-in-ai-object"}, "articleSection": "ImageProcessing"}</script>
+<style>
+:root { --bg:#fafafa; --card:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#0f4c81; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-size:14px; }
+nav a { color:var(--ink); text-decoration:none; font-weight:600; }
+nav a:hover { color:var(--accent); }
+main { padding:36px 0 64px; }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:36px; }
+.meta { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+.badge { background:#eef4fa; color:var(--accent); padding:2px 10px; border-radius:999px; font-weight:600; }
+h1 { font-size:clamp(26px,4vw,34px); line-height:1.25; margin:0 0 18px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:20px 0 8px; }
+p { margin:0 0 16px; color:#1f2937; }
+ul,ol { margin:0 0 18px; padding-left:22px; }
+li { margin-bottom:8px; color:#1f2937; }
+a { color:var(--accent); text-underline-offset:3px; }
+.callout { background:#f3f7fb; border-left:4px solid var(--accent); padding:14px 18px; border-radius:6px; margin:22px 0; font-size:15px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:24px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+.card h2 { font-size:16px; border:0; margin:0; padding:0; line-height:1.35; }
+.card p { font-size:13.5px; color:var(--muted); margin:0; }
+footer { border-top:1px solid var(--line); padding:24px 0; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="/">WebTools Field Guides</a><a href="/">All Guides (27)</a></nav></div></header>
+<main><div class="wrap">
+<article>
+<div class="meta"><span class="badge">ImageProcessing</span><span>Published <time datetime="2026-12-15">December 15, 2026</time></span><span>Independent Workflow Reference</span></div>
+<h1>Field Notes: Precision Masking in AI Object Removal: Brush Sizing &amp; Edge Blending</h1>
+<div class="callout"><strong>Scope &amp; Verification Note:</strong> This independent technical note outlines verifiable browser workflow checks, input assumptions, and reference standards for practitioners evaluating this category.</div>
+<p>Removing stray background objects, power lines, or table clutter from product photos and hero banners is one of the highest-ROI applications of modern generative <a href="https://en.wikipedia.org/wiki/Image_editing" target="_blank" rel="noopener">image editing</a>. Yet even strong inpainting models produce smeared artifacts when the input mask is drawn carelessly.</p>
+<h2>Three Masking Rules That Cut Retries in Half</h2>
+<ol>
+<li><strong>Include Cast Shadows & Reflections</strong>: If you erase a coffee cup or tripod leg without masking its shadow on the floor or tabletop, the model frequently hallucinates a replacement object to explain the orphaned shadow.</li>
+<li><strong>Keep a 6–12 px Halo Margin</strong>: Tight pixel-exact tracing leaves fringe colors along the boundary that bias texture synthesis; a modest halo gives the <a href="https://en.wikipedia.org/wiki/Inpainting" target="_blank" rel="noopener">inpainting</a> pass clean background context to sample from.</li>
+<li><strong>Iterate in Small Passes for Complex Scenes</strong>: Erasing three overlapping objects separately produces cleaner perspective lines than painting one giant blob across half the frame.</li>
+</ol>
+<h2>Keeping Layered Workflows Nondestructive</h2>
+<p>When preparing marketing visuals or UI mockups, running object cleanup inside an editable multi-layer canvas—rather than flattening everything into a single destructive export—lets you compare before/after passes and preserve crisp typography overlays.</p>
+<p>To test brush-based object cleanup directly inside a browser canvas without launching heavy desktop suites, try the <a href="https://canvasgen.org/magic-object-eraser" target="_blank" rel="noopener">CanvasGen Magic Object Eraser</a>.</p>
+<h3>Final QA Before Publishing</h3>
+<p>Always inspect the cleaned region at 100% zoom alongside repeated structural lines (tiles, horizon edges, door frames) to confirm straight geometry remained intact.</p>
+</article>
+</div></main>
+<footer><div class="wrap">WebTools Field Guides &mdash; Independent browser utility documentation &amp; methodology notes. <a href="/">Index</a> &middot; <a href="/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
