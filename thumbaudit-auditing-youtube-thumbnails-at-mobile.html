@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operator Handbook: Auditing YouTube Thumbnails at Mobile Scale: Contrast &amp; Safe Zones | WebTools Field Guides</title>
+<meta name="description" content="Most video thumbnails are designed on 27-inch desktop monitors at 1280x720 pixels, yet a majority of impressions occur on mobile feeds where the image.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://webtools-field-guides.vercel.app/thumbaudit-auditing-youtube-thumbnails-at-mobile">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operator Handbook: Auditing YouTube Thumbnails at Mobile Scale: Contrast &amp; Safe Zones">
+<meta property="og:description" content="Most video thumbnails are designed on 27-inch desktop monitors at 1280x720 pixels, yet a majority of impressions occur on mobile feeds where the image.">
+<meta property="og:url" content="https://webtools-field-guides.vercel.app/thumbaudit-auditing-youtube-thumbnails-at-mobile">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Operator Handbook: Auditing YouTube Thumbnails at Mobile Scale: Contrast & Safe Zones", "description": "Most video thumbnails are designed on 27-inch desktop monitors at 1280x720 pixels, yet a majority of impressions occur on mobile feeds where the image.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "WebTools Field Guides Editorial"}, "publisher": {"@type": "Organization", "name": "WebTools Field Guides"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://webtools-field-guides.vercel.app/thumbaudit-auditing-youtube-thumbnails-at-mobile"}, "articleSection": "Design"}</script>
+<style>
+:root { --bg:#fafafa; --card:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#0f4c81; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-size:14px; }
+nav a { color:var(--ink); text-decoration:none; font-weight:600; }
+nav a:hover { color:var(--accent); }
+main { padding:36px 0 64px; }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:36px; }
+.meta { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+.badge { background:#eef4fa; color:var(--accent); padding:2px 10px; border-radius:999px; font-weight:600; }
+h1 { font-size:clamp(26px,4vw,34px); line-height:1.25; margin:0 0 18px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:20px 0 8px; }
+p { margin:0 0 16px; color:#1f2937; }
+ul,ol { margin:0 0 18px; padding-left:22px; }
+li { margin-bottom:8px; color:#1f2937; }
+a { color:var(--accent); text-underline-offset:3px; }
+.callout { background:#f3f7fb; border-left:4px solid var(--accent); padding:14px 18px; border-radius:6px; margin:22px 0; font-size:15px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:24px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+.card h2 { font-size:16px; border:0; margin:0; padding:0; line-height:1.35; }
+.card p { font-size:13.5px; color:var(--muted); margin:0; }
+footer { border-top:1px solid var(--line); padding:24px 0; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="/">WebTools Field Guides</a><a href="/">All Guides (27)</a></nav></div></header>
+<main><div class="wrap">
+<article>
+<div class="meta"><span class="badge">Design</span><span>Published <time datetime="2026-12-15">December 15, 2026</time></span><span>Independent Workflow Reference</span></div>
+<h1>Operator Handbook: Auditing YouTube Thumbnails at Mobile Scale: Contrast &amp; Safe Zones</h1>
+<div class="callout"><strong>Scope &amp; Verification Note:</strong> This independent technical note outlines verifiable browser workflow checks, input assumptions, and reference standards for practitioners evaluating this category.</div>
+<p>Most video thumbnails are designed on 27-inch desktop monitors at 1280x720 pixels, yet a majority of impressions occur on mobile feeds where the image shrinks to roughly 160–320 pixels wide. Evaluating <a href="https://en.wikipedia.org/wiki/Visual_hierarchy" target="_blank" rel="noopener">visual hierarchy</a> and <a href="https://en.wikipedia.org/wiki/Contrast_(vision)" target="_blank" rel="noopener">contrast ratio</a>) at real feed scale exposes readability failures before a video ever goes live.</p>
+<h2>Four Objective Checks Before Publishing a Thumbnail</h2>
+<ol>
+<li><strong>Bottom-Right Timestamp Safe Zone</strong>: YouTube overlays the video duration pill in the lower-right corner; any word or face detail placed there gets obscured automatically.</li>
+<li><strong>Word Count Ceiling (<= 3–4 Words)</strong>: Small multi-line captions collapse into illegible noise at mobile card size.</li>
+<li><strong>Luminance Separation</strong>: Checking the thumbnail in grayscale immediately shows whether the foreground subject separates cleanly from the background.</li>
+<li><strong>Title-Thumbnail Complementarity</strong>: Repeating the exact video title on the thumbnail wastes valuable visual real estate; pair curiosity context on the image with concrete specificity in the title.</li>
+</ol>
+<p>To run automated safe-zone, mobile-scale, and contrast diagnostics on draft thumbnails before uploading, use the <a href="https://thumbaudit.com/thumbnail-audit" target="_blank" rel="noopener">ThumbAudit YouTube Thumbnail Audit Tool</a>.</p>
+</article>
+</div></main>
+<footer><div class="wrap">WebTools Field Guides &mdash; Independent browser utility documentation &amp; methodology notes. <a href="/">Index</a> &middot; <a href="/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

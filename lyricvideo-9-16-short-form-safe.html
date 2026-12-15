@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification Guide: 9:16 Short-Form Safe-Zone Geometry for Kinetic Lyric Captions | WebTools Field Guides</title>
+<meta name="description" content="Exporting a 1080x1920 vertical video lyric clip looks clean inside an offline NLE, only for platform UI overlays on TikTok, Instagram Reels, and YouTube.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://webtools-field-guides.vercel.app/lyricvideo-9-16-short-form-safe">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Verification Guide: 9:16 Short-Form Safe-Zone Geometry for Kinetic Lyric Captions">
+<meta property="og:description" content="Exporting a 1080x1920 vertical video lyric clip looks clean inside an offline NLE, only for platform UI overlays on TikTok, Instagram Reels, and YouTube.">
+<meta property="og:url" content="https://webtools-field-guides.vercel.app/lyricvideo-9-16-short-form-safe">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Verification Guide: 9:16 Short-Form Safe-Zone Geometry for Kinetic Lyric Captions", "description": "Exporting a 1080x1920 vertical video lyric clip looks clean inside an offline NLE, only for platform UI overlays on TikTok, Instagram Reels, and YouTube.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "WebTools Field Guides Editorial"}, "publisher": {"@type": "Organization", "name": "WebTools Field Guides"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://webtools-field-guides.vercel.app/lyricvideo-9-16-short-form-safe"}, "articleSection": "Video"}</script>
+<style>
+:root { --bg:#fafafa; --card:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#0f4c81; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-size:14px; }
+nav a { color:var(--ink); text-decoration:none; font-weight:600; }
+nav a:hover { color:var(--accent); }
+main { padding:36px 0 64px; }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:36px; }
+.meta { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+.badge { background:#eef4fa; color:var(--accent); padding:2px 10px; border-radius:999px; font-weight:600; }
+h1 { font-size:clamp(26px,4vw,34px); line-height:1.25; margin:0 0 18px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:20px 0 8px; }
+p { margin:0 0 16px; color:#1f2937; }
+ul,ol { margin:0 0 18px; padding-left:22px; }
+li { margin-bottom:8px; color:#1f2937; }
+a { color:var(--accent); text-underline-offset:3px; }
+.callout { background:#f3f7fb; border-left:4px solid var(--accent); padding:14px 18px; border-radius:6px; margin:22px 0; font-size:15px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:24px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+.card h2 { font-size:16px; border:0; margin:0; padding:0; line-height:1.35; }
+.card p { font-size:13.5px; color:var(--muted); margin:0; }
+footer { border-top:1px solid var(--line); padding:24px 0; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="/">WebTools Field Guides</a><a href="/">All Guides (27)</a></nav></div></header>
+<main><div class="wrap">
+<article>
+<div class="meta"><span class="badge">Video</span><span>Published <time datetime="2026-12-15">December 15, 2026</time></span><span>Independent Workflow Reference</span></div>
+<h1>Verification Guide: 9:16 Short-Form Safe-Zone Geometry for Kinetic Lyric Captions</h1>
+<div class="callout"><strong>Scope &amp; Verification Note:</strong> This independent technical note outlines verifiable browser workflow checks, input assumptions, and reference standards for practitioners evaluating this category.</div>
+<p>Exporting a 1080x1920 <a href="https://en.wikipedia.org/wiki/Vertical_video" target="_blank" rel="noopener">vertical video</a> lyric clip looks clean inside an offline NLE, only for platform UI overlays on TikTok, Instagram Reels, and YouTube Shorts to slice straight through the bottom chorus line or right-hand words once uploaded.</p>
+<h2>Safe-Zone Margins Across All Three Major Feeds</h2>
+<p>Because each short-form app reserves different screen percentages for caption drawers, engagement icons, and top navigation tabs, designing to the strictest intersection saves re-rendering three separate masters:</p>
+<ul>
+<li><strong>Top Clearance</strong>: Reserve roughly 14–16% (~270–310 px on 1080x1920) below the top edge for status bars and tab switchers.</li>
+<li><strong>Bottom Clearance</strong>: Reserve 20–24% (~380–460 px) above the bottom edge for track audio tickers, usernames, and multi-line descriptions.</li>
+<li><strong>Right Margin</strong>: Keep interactive lyrics at least 12–15% (~130–160 px) clear of the right border where like/comment/share icons stack.</li>
+<li><strong>Typography Readability</strong>: Apply crisp contrast outlines or subtle drop shadows to maintain <a href="https://en.wikipedia.org/wiki/Legibility" target="_blank" rel="noopener">legibility</a> over moving B-roll.</li>
+</ul>
+<p>For exact pixel coordinates, overlay templates, and cross-platform layout examples, bookmark the <a href="https://lyricvideo.online/guides/tiktok-reels-safe-zones-for-lyrics" target="_blank" rel="noopener">TikTok, Reels & Shorts 9:16 Lyric Safe Zones Guide</a>.</p>
+</article>
+</div></main>
+<footer><div class="wrap">WebTools Field Guides &mdash; Independent browser utility documentation &amp; methodology notes. <a href="/">Index</a> &middot; <a href="/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>

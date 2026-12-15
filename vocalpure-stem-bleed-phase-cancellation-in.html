@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical Reference: Stem Bleed &amp; Phase Cancellation in AI Audio Separation Explained | WebTools Field Guides</title>
+<meta name="description" content="Modern multi-stem neural audio separators can split a finished stereo master into vocals, drums, bass, guitar, piano, and accompaniment in seconds. Yet.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://webtools-field-guides.vercel.app/vocalpure-stem-bleed-phase-cancellation-in">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Technical Reference: Stem Bleed &amp; Phase Cancellation in AI Audio Separation Explained">
+<meta property="og:description" content="Modern multi-stem neural audio separators can split a finished stereo master into vocals, drums, bass, guitar, piano, and accompaniment in seconds. Yet.">
+<meta property="og:url" content="https://webtools-field-guides.vercel.app/vocalpure-stem-bleed-phase-cancellation-in">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Technical Reference: Stem Bleed & Phase Cancellation in AI Audio Separation Explained", "description": "Modern multi-stem neural audio separators can split a finished stereo master into vocals, drums, bass, guitar, piano, and accompaniment in seconds. Yet.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "WebTools Field Guides Editorial"}, "publisher": {"@type": "Organization", "name": "WebTools Field Guides"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://webtools-field-guides.vercel.app/vocalpure-stem-bleed-phase-cancellation-in"}, "articleSection": "Audio"}</script>
+<style>
+:root { --bg:#fafafa; --card:#ffffff; --ink:#111827; --muted:#4b5563; --line:#e5e7eb; --accent:#0f4c81; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.72; }
+header { background:#fff; border-bottom:1px solid var(--line); }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+nav { display:flex; align-items:center; justify-content:space-between; padding:16px 0; font-size:14px; }
+nav a { color:var(--ink); text-decoration:none; font-weight:600; }
+nav a:hover { color:var(--accent); }
+main { padding:36px 0 64px; }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:36px; }
+.meta { display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:var(--muted); margin-bottom:14px; }
+.badge { background:#eef4fa; color:var(--accent); padding:2px 10px; border-radius:999px; font-weight:600; }
+h1 { font-size:clamp(26px,4vw,34px); line-height:1.25; margin:0 0 18px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 12px; padding-top:8px; border-top:1px solid var(--line); }
+h3 { font-size:17px; margin:20px 0 8px; }
+p { margin:0 0 16px; color:#1f2937; }
+ul,ol { margin:0 0 18px; padding-left:22px; }
+li { margin-bottom:8px; color:#1f2937; }
+a { color:var(--accent); text-underline-offset:3px; }
+.callout { background:#f3f7fb; border-left:4px solid var(--accent); padding:14px 18px; border-radius:6px; margin:22px 0; font-size:15px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:24px; }
+.card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; display:flex; flex-direction:column; gap:8px; }
+.card h2 { font-size:16px; border:0; margin:0; padding:0; line-height:1.35; }
+.card p { font-size:13.5px; color:var(--muted); margin:0; }
+footer { border-top:1px solid var(--line); padding:24px 0; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><a href="/">WebTools Field Guides</a><a href="/">All Guides (27)</a></nav></div></header>
+<main><div class="wrap">
+<article>
+<div class="meta"><span class="badge">Audio</span><span>Published <time datetime="2026-12-15">December 15, 2026</time></span><span>Independent Workflow Reference</span></div>
+<h1>Technical Reference: Stem Bleed &amp; Phase Cancellation in AI Audio Separation Explained</h1>
+<div class="callout"><strong>Scope &amp; Verification Note:</strong> This independent technical note outlines verifiable browser workflow checks, input assumptions, and reference standards for practitioners evaluating this category.</div>
+<p>Modern multi-stem neural audio separators can split a finished stereo master into vocals, drums, bass, guitar, piano, and accompaniment in seconds. Yet producers auditioning isolated stems quickly encounter two physical artifacts rooted in <a href="https://en.wikipedia.org/wiki/Audio_signal_processing" target="_blank" rel="noopener">audio signal processing</a>: residual stem bleed and <a href="https://en.wikipedia.org/wiki/Wave_interference" target="_blank" rel="noopener">phase cancellation</a>.</p>
+<h2>Why Perfect Zero-Bleed Isolation Is Physically Bounded</h2>
+<p>When two instruments share overlapping harmonics inside the same time-frequency bin (for example, snare crack overlapping bright vocal sibilance at 4–8 kHz, or synth pads masking acoustic guitar sustain), any spectral mask must choose between leaving faint residual bleed or over-carving the target instrument and introducing watery phasiness.</p>
+<h3>Practical Mixing Safeguards for Separated Stems</h3>
+<ol>
+<li><strong>Avoid Heavy Pitch/Time Warping on Bleed-Heavy Stems</strong>: Stretching a vocal stem that still carries faint hi-hat bleed causes audible metallic smearing.</li>
+<li><strong>Check Mono Compatibility Early</strong>: Summing re-balanced stems to mono reveals comb filtering caused by mismatched phase reconstruction across bands.</li>
+<li><strong>Start from Lossless WAV/FLAC Masters</strong>: Heavy MP3/AAC pre-compression introduces quantization noise that neural masks misclassify as high-frequency percussion.</li>
+</ol>
+<p>For an honest engineering breakdown of why bleed happens, how to diagnose phase issues, and how to balance 4-stem and 6-stem splits cleanly, read the <a href="https://vocalpure.art/guides/stem-bleed-and-phase-explained" target="_blank" rel="noopener">VocalPure Stem Bleed & Phase Cancellation Guide</a>.</p>
+</article>
+</div></main>
+<footer><div class="wrap">WebTools Field Guides &mdash; Independent browser utility documentation &amp; methodology notes. <a href="/">Index</a> &middot; <a href="/sitemap.xml">Sitemap</a></div></footer>
+</body>
+</html>
