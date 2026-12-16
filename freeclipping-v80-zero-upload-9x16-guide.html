@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-Upload Browser 9:16 Video Clipping &amp; Web Tools Engineering Field Guide (2026)</title>
+  <meta name="description" content="Browser-local 16:9 to 9:16 video clipping architecture, Safari WebKit AAC audio fallback, and curated zero-install web engineering utilities for 2026." />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #111827; background: #ffffff; }
+    h1, h2 { line-height: 1.25; }
+    a { color: #0f4c81; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Zero-Upload Browser 9:16 Video Clipping &amp; Web Tools Field Guide (2026)</h1>
+  <p>Modern client-side browser APIs let creators trim up to 2 GB local MP4/MOV/WebM footage at <strong>0 KB uploaded</strong> and <strong>0 watermark</strong>—eliminating cloud upload queues, 60-minute source credit traps, and silent export defects on Apple WebKit devices.</p>
+
+  <h2>1. Browser-Local 9:16 Video Clipping Architecture (FreeClipping v80)</h2>
+  <p>Built around local <code>URL.createObjectURL(file)</code> decoding, 96-bin <code>AudioContext.decodeAudioData()</code> peak waveforms, <code>±0.1s</code> precision steppers, dual-speaker Split-Cam framing, and Web Audio API fallback for macOS/iOS Safari exports:</p>
+  <pre><code>const AudioCtx = window.AudioContext || window.webkitAudioContext;
+const ctx = new AudioCtx();
+const src = ctx.createMediaElementSource(videoEl);
+const dest = ctx.createMediaStreamDestination();
+src.connect(dest);
+src.connect(ctx.destination);
+dest.stream.getAudioTracks().forEach((t) =&gt; canvasStream.addTrack(t));</code></pre>
+  <ul>
+    <li><a href="https://freeclipping.org/">Free Online Video Clipper — FreeClipping 9:16 Studio</a></li>
+    <li><a href="https://freeclipping.org/clideo-alternative">Clideo Alternative (No Watermark, 0 KB Upload)</a></li>
+    <li><a href="https://freeclipping.org/capcut-online-alternative">CapCut Online Alternative (Zero Account Wall)</a></li>
+    <li><a href="https://freeclipping.org/losslesscut-online-alternative">LosslessCut Online Alternative in the Browser</a></li>
+    <li><a href="https://freeclipping.org/zoom-webinar-clipper">Zero-Upload Zoom &amp; Webinar Video Clipper (.VTT Ready)</a></li>
+    <li><a href="https://freeclipping.org/church-sermon-clipper">Church Sermon Video Clipper (9:16 + Captions)</a></li>
+    <li><a href="https://freeclipping.org/id">Potong Video Online Gratis 9:16 Tanpa Watermark (ID)</a></li>
+  </ul>
+
+  <h2>2. Curated 2026 Zero-Install Browser Utilities &amp; Calculators</h2>
+  <ul>
+    <li><a href="https://promptfromimages.com/ai-photo-prompt">PromptFromImages — Optical Camera, Lens &amp; Lighting Image-to-Prompt Builder</a></li>
+    <li><a href="https://robloxshirtmaker.online/anime-dice-codes">RobloxCodesHub — Verified Active Roblox Anime Codes &amp; Patch Tier Lists</a></li>
+    <li><a href="https://imagetoimage.online/3000x3000-image-converter">Image to Image Online — 3000x3000 Cover Converter &amp; Sub-200KB Compressor</a></li>
+    <li><a href="https://hotellobbymaker.pro/ai-duo-video-generator">Hotel Lobby Maker — Two-Person Architectural Photo-to-Video Studio</a></li>
+    <li><a href="https://concreteestimatorhub.com/10x20-concrete-slab-cost">Concrete Estimator Hub — Concrete Slab Yardage, Cost &amp; ADA Ramp Calculators</a></li>
+    <li><a href="https://thumbaudit.com/thumbnail-audit">ThumbAudit — YouTube Thumbnail Mobile Legibility &amp; A/B CTR Checker</a></li>
+    <li><a href="https://vidprompt.app/ai-storyboard-generator">VidPrompt — Multi-Shot AI Video Storyboard &amp; Prompt Schema</a></li>
+    <li><a href="https://browsergamesdaily.org/best-browser-games/">Browser Games Daily — Instant HTML5 &amp; WebGL No-Download Game Catalog</a></li>
+    <li><a href="https://reelonyx.org/ai-ad-video">ReelOnyx — AI Commercial, Architecture &amp; Automotive Video Studio</a></li>
+    <li><a href="https://fruittradecalc.org/calculator">FruitTradeCalc — Blox Fruits 4v4 Value Calculator &amp; 40% Rule Checker</a></li>
+    <li><a href="https://airap-video.art/ai-lip-sync-video-generator">AIRAP Video — Fast-Cadence Rap Lip-Sync &amp; Music Video Generator</a></li>
+    <li><a href="https://canvasgen.org/ai-logo-maker">CanvasGen — Free SVG Monogram Logo, Headshot &amp; 4K Wallpaper Studio</a></li>
+  </ul>
+
+  <footer>
+    <p><small>Published 2026-12-16 · Clean static HTML reference on GitHub Pages.</small></p>
+  </footer>
+</body>
+</html>
